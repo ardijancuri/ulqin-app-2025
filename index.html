@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ardijan & Marigona - Ulcinj Gallery 2025</title>
+    <link rel="icon" type="image/png" href="/heart.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'poppins': ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        blue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a'
+                        },
+                        sky: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-sky-100 min-h-screen font-poppins">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-playfair font-bold text-blue-900 mb-4">
+                Ardijan & Marigona
+            </h1>
+            <p class="text-blue-700 text-lg md:text-xl mb-2 font-medium">
+                Ulcinj Gallery 2025 
+            </p>
+            <p class="text-blue-600 text-base font-light">
+                Capturing our beautiful moments together 💙
+            </p>
+        </header>
+
+        <!-- Upload Section -->
+        <div class="max-w-2xl mx-auto mb-12">
+            <div class="bg-white rounded-2xl shadow-lg p-8 border-2 border-blue-200">
+                <h2 class="text-2xl font-playfair font-semibold text-blue-900 mb-6 text-center">
+                    Upload Your Photos & Videos
+                </h2>
+                
+                <!-- File Upload Area -->
+                <div id="uploadArea" class="border-2 border-dashed border-blue-300 rounded-xl p-8 text-center transition-all duration-300 hover:border-blue-400 hover:bg-blue-50 cursor-pointer">
+                    <input type="file" id="fileInput" accept="image/*,video/*" class="hidden">
+                    <div class="space-y-4">
+                        <div class="text-6xl text-blue-400">📸🎥</div>
+                        <div>
+                            <p class="text-lg font-medium text-blue-800 mb-2">
+                                Click to upload or drag and drop
+                            </p>
+                            <p class="text-sm text-blue-600 font-light">
+                                One image or video up to 20MB
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Caption Input (hidden by default) -->
+                <div id="captionSection" class="mt-6 hidden">
+                    <label for="captionInput" class="block text-sm font-medium text-blue-800 mb-2">
+                        Add a caption for your media (optional):
+                    </label>
+                    <textarea 
+                        id="captionInput" 
+                        placeholder="Tell us about this beautiful moment..."
+                        class="w-full p-3 border-2 border-blue-200 rounded-lg focus:border-blue-400 focus:outline-none resize-none"
+                        rows="3"
+                        maxlength="500"
+                    ></textarea>
+                    <div class="text-right mt-1">
+                        <span id="charCount" class="text-xs text-blue-500">0/500</span>
+                    </div>
+                </div>
+
+                <!-- Selected File Preview -->
+                <div id="filePreview" class="mt-6 hidden">
+                    <div class="bg-blue-50 rounded-lg p-4 border border-blue-200">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <div id="fileIcon" class="text-2xl"></div>
+                                <div>
+                                    <p id="fileName" class="text-sm font-medium text-blue-800"></p>
+                                    <p id="fileSize" class="text-xs text-blue-600"></p>
+                                </div>
+                            </div>
+                            <button id="removeFile" class="text-red-500 hover:text-red-700 transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Button -->
+                <div class="mt-6 text-center">
+                    <button id="uploadBtn" class="bg-gradient-to-r from-blue-500 to-sky-500 hover:from-blue-600 hover:to-sky-600 text-white font-medium py-3 px-8 rounded-full transition-all duration-300 shadow-lg">
+                        Choose Media
+                    </button>
+                    <button id="submitUpload" class="hidden bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-medium py-3 px-8 rounded-full transition-all duration-300 shadow-lg mt-3 sm:mt-0 sm:ml-3">
+                        Upload Media
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery Section -->
+        <div class="max-w-6xl mx-auto">
+            <div id="galleryHeader" class="hidden mb-8">
+                <h2 class="text-3xl font-playfair font-bold text-blue-900 text-center mb-4">
+                    Our Beautiful Memories
+                </h2>
+            </div>
+
+            <!-- Image Gallery -->
+            <div id="imageGallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Images will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Media Viewer Modal -->
+    <div id="mediaViewer" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden items-center justify-center">
+        <div class="relative w-full h-full flex items-center justify-center">
+            <!-- Close Button -->
+            <button id="closeViewer" class="absolute top-4 right-4 text-white text-4xl hover:text-blue-400 transition-colors duration-300 z-10">
+                ×
+            </button>
+            
+            <!-- Previous Button -->
+            <button id="prevImage" class="absolute left-4 top-1/2 transform -translate-y-1/2 text-white text-6xl hover:text-blue-400 transition-colors duration-300 z-10">
+                ‹
+            </button>
+            
+            <!-- Next Button -->
+            <button id="nextImage" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-white text-6xl hover:text-blue-400 transition-colors duration-300 z-10">
+                ›
+            </button>
+            
+            <!-- Image Container -->
+            <div class="max-w-4xl max-h-full mx-auto p-8">
+                <img id="viewerImage" src="" alt="" class="max-w-full max-h-full object-contain rounded-lg shadow-2xl">
+            </div>
+            
+            <!-- Image Info -->
+            <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-white text-center">
+                <p id="imageInfo" class="font-playfair text-lg mb-2"></p>
+                <p id="imageCounter" class="text-sm text-gray-300"></p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html> 
